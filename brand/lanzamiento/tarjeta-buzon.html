@@ -12,16 +12,13 @@
 .front .care svg{display:block;width:17mm;height:14.5mm;margin:0 auto 1.8mm;overflow:visible}
 .front .seam{left:0;right:0;top:29.6mm;border-top:.45mm dashed var(--maro);opacity:.55}
 .front h1{left:7mm;right:7mm;top:32.8mm;margin:0;font-weight:700;font-size:12.6pt;line-height:1.12;letter-spacing:-.01em;text-align:center}
-.front .logo{left:7mm;bottom:7mm;width:33mm}
-.front .price{right:7mm;bottom:7mm;text-align:right;font-weight:600;font-size:7pt;line-height:1.1}
-.front .price b{font-weight:800;font-size:12pt}
+.front .logo{left:25.5mm;bottom:7mm;width:40mm}
 .back{background:#fff;color:var(--tinta)}
 .back h2{left:7mm;top:7mm;margin:0;font-weight:700;font-size:8.5pt;line-height:1.1;color:var(--maro)}
 .back .wa{left:7mm;top:11.6mm;font-weight:800;font-size:18pt;line-height:1;letter-spacing:-.015em;white-space:nowrap;color:var(--tinta)}
-.back table{left:7mm;top:20.6mm;width:42mm;border-collapse:collapse;font-size:7.6pt;font-family:Outfit}
-.back td{padding:.75mm 0;border-bottom:.2mm solid var(--linea);line-height:1.1}
-.back td:last-child{text-align:right;font-weight:700}
-.back tr:last-child td{border-bottom:0}
+.back ul{left:7mm;top:21mm;margin:0;padding:0;list-style:none;font-size:8pt;font-weight:500;line-height:1.1;white-space:nowrap}
+.back li{padding:0 0 1.7mm 3.6mm;position:relative}
+.back li::before{content:"";position:absolute;left:0;top:.75mm;width:1.7mm;height:1.7mm;border-radius:50%;background:var(--sol)}
 .back .offer{left:0;top:36mm;width:52mm;height:9.4mm;background:var(--maro);color:#fff;padding-left:7mm;display:flex;align-items:center;gap:2mm;font-size:7pt;font-weight:600;line-height:1.15}
 .back .offer b{font-size:16pt;font-weight:800;color:var(--sol);white-space:nowrap;letter-spacing:-.02em}
 .back .qr{right:7mm;top:7mm;width:29mm}
@@ -37,7 +34,7 @@
 .page{width:210mm;height:297mm;padding:16mm;position:relative;overflow:hidden}
 .page>h1{font-family:Outfit;font-size:23pt;font-weight:800;color:var(--maro);line-height:1.08;margin:0 0 3mm}
 .page h3{font-family:Outfit;font-size:12pt;font-weight:700;margin:8mm 0 2mm}
-.page p,.page li{font-size:10pt;line-height:1.5;margin:0 0 1.5mm} .page ul{padding-left:5mm;margin:0}
+.page>p,.page>ul>li{font-size:10pt;line-height:1.5;margin:0 0 1.5mm} .page>ul{padding-left:5mm;margin:0}
 .pair{display:flex;justify-content:space-between;margin-top:8mm}
 .pair .trim{box-shadow:0 .5mm 2.5mm rgba(0,0,0,.22)}
 .cap{font-size:8.5pt!important;color:var(--bruma);margin-top:2.5mm!important}
@@ -45,18 +42,17 @@
 <template id="front"><div class="card front">
   <div class="care">
     <div><svg viewBox="0 0 68 58" fill="none" stroke="#075B67" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 L11 52 H57 L65 11"/><path d="M6 21 q7 -8 14 0 t14 0 t14 0 t14 0"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#F6C66B" stroke-width="5.6"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#D9472A" stroke-width="3.2"/></svg>No laves</div>
-    <div><svg viewBox="0 0 68 58" fill="none" stroke="#075B67" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="6" width="50" height="48"/><path d="M9 6 Q34 36 59 6"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#F6C66B" stroke-width="5.6"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#D9472A" stroke-width="3.2"/></svg>No tiendas</div>
     <div><svg viewBox="0 0 68 58" fill="none" stroke="#075B67" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 49 H64 L56 12 H22"/><path d="M4 49 Q7 27 28 27 H59"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#F6C66B" stroke-width="5.6"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#D9472A" stroke-width="3.2"/></svg>No planches</div>
+    <div><svg viewBox="0 0 68 58" fill="none" stroke="#075B67" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="34" cy="30" r="25.5"/><path d="M34 15 V30 H46"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#F6C66B" stroke-width="5.6"/><path d="M2 3 L66 57 M66 3 L2 57" stroke="#D9472A" stroke-width="3.2"/></svg>No esperes</div>
   </div>
   <div class="seam"></div>
   <h1>Recogemos tu ropa y te la devolvemos planchada y al vacío en 24-48 h.</h1>
   <img class="logo" src="logo-horizontal.svg">
-  <div class="price">Bolsa de 5 kg, con recogida<br><b>22,90 €</b></div>
 </div></template>
 <template id="back"><div class="card back">
   <h2>Pide tu recogida por WhatsApp</h2>
   <div class="wa">711 290 803</div>
-  <table><tr><td>Bolsa S, hasta 5 kg</td><td>22,90 €</td></tr><tr><td>Bolsa M, hasta 10 kg</td><td>36,90 €</td></tr><tr><td>Bolsa L, hasta 15 kg</td><td>49,90 €</td></tr></table>
+  <ul><li>Lavada, planchada y doblada</li><li>Envasada al vacío con tu aroma</li><li>Recogida y entrega en bici</li></ul>
   <div class="offer"><b>−5 €</b><span>en tu primera bolsa<br>con el código VECINO</span></div>
   <div class="qr"><img src="qr-whatsapp.svg"></div>
   <div class="qrt">Escanea y se abre<br>el chat para pedir</div>
@@ -65,7 +61,7 @@
 
 <div class="page" id="p-intro">
   <h1>Tarjeta para buzones</h1>
-  <p>Las etiquetas de la ropa dicen cómo lavarla, tenderla y plancharla. Esta tarjeta tacha los tres símbolos: de eso os encargáis vosotros.</p>
+  <p>No laves, no planches y no esperes: de eso os encargáis vosotros. La tarjeta no lleva precios; se dan por WhatsApp.</p>
   <div class="pair"><div class="trim" data-t="front"></div><div class="trim" data-t="back"></div></div>
   <p class="cap">Tamaño real, 85 × 55 mm, si se imprime al 100 %.</p>
   <h3>Cómo usarla</h3>
