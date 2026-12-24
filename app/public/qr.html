@@ -1,0 +1,122 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR editables · Costa Clean</title><link rel="stylesheet" href="/common.css">
+<style>
+  .qrs { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px }
+  .qr { display:grid; grid-template-columns:116px 1fr; gap:14px; align-items:start }
+  .qr img { width:116px; height:116px; border:1px solid var(--line); border-radius:10px; background:#fff }
+  .qr h2 { margin:0 0 2px; font-size:17px }
+  .qr .url { font-family:ui-monospace,monospace; font-size:13px; color:var(--sea-dark); word-break:break-all }
+  .qr .stats { display:flex; gap:14px; margin:8px 0 10px; font-size:13px }
+  .qr .stats b { font-size:18px; display:block; color:var(--ink) }
+  .qr label { font-size:12px; color:var(--muted); font-weight:600; display:block; margin-bottom:4px }
+  .qr .row2 { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap }
+  .qr .row2 button, .qr .row2 a { font-size:13px; padding:6px 10px; text-decoration:none }
+  .qr .full { grid-column:1 / -1 }
+  .quick { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px }
+  .quick button { font-size:12px; padding:4px 9px }
+  .how { border-left:4px solid var(--sea); margin-bottom:12px }
+  .how ol { margin:6px 0 0; padding-left:20px; font-size:14px; line-height:1.6 }
+  .new { display:grid; grid-template-columns:1fr 1fr 2fr auto; gap:8px; align-items:end }
+  @media (max-width:700px) { .new { grid-template-columns:1fr } .qr { grid-template-columns:1fr } }
+</style></head>
+<body>
+<main>
+  <h1>QR editables</h1>
+  <div class="card how">
+    <b>Cómo funcionan.</b> El QR impreso no lleva a la web directamente: lleva a una dirección corta fija (<span class="url" id="ejemplo">vuestro-dominio/q/buzon</span>) y desde aquí decidís a dónde redirige.
+    <ol>
+      <li>Cambia el destino y pulsa <b>Guardar</b>. Al momento, todos los QR ya impresos llevan al sitio nuevo.</li>
+      <li>Cada impreso tiene su propio QR, así veis cuántos escaneos trae la tarjeta, el flyer o la pegatina.</li>
+      <li>Descarga el QR en SVG (imprenta) o PNG (redes, Canva). El dibujo del QR no cambia nunca aunque cambie el destino.</li>
+    </ol>
+  </div>
+  <div class="card" id="aviso" hidden style="margin-bottom:12px;border-left:4px solid var(--bad)"><b>No imprimáis todavía estos QR.</b> Falta configurar vuestro dominio (PUBLIC_URL) al subir la app a internet. Hasta entonces solo sirven para probar.</div>
+  <div class="qrs" id="list"></div>
+  <div class="card" style="margin-top:12px">
+    <h2 style="margin-top:0">Nuevo QR</h2>
+    <div class="new">
+      <div><label class="small muted">Nombre</label><input id="nName" placeholder="Cartel portería Teatinos"></div>
+      <div><label class="small muted">Código (va en la dirección)</label><input id="nCode" placeholder="cartel-teatinos"></div>
+      <div><label class="small muted">Destino</label><input id="nTarget" placeholder="https://… o /landing"></div>
+      <button id="nAdd">Crear QR</button>
+    </div>
+  </div>
+</main>
+<script src="/common.js"></script><script>
+CC.nav('qr'); CC.live({});
+const KEY_STORE = 'cc-admin-key';
+const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } };
+const setKey = (k) => { try { localStorage.setItem(KEY_STORE, k); } catch {} };
+
+async function send(path, method, body) {
+  for (let intento = 0; intento < 2; intento++) {
+    const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin-Key': getKey() }, body: JSON.stringify(body) });
+    if (r.status === 401 && intento === 0) { const k = prompt('Clave de administración para cambiar los QR:'); if (!k) throw new Error('Sin clave no se puede guardar'); setKey(k); continue; }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    return j;
+  }
+}
+
+function waLink(num, txt) { return 'https://wa.me/' + num.replace(/\D/g, '') + '?text=' + encodeURIComponent(txt); }
+const QUICK = (code) => [
+  ['Landing', '/landing?origen=' + code],
+  ['Pedir online', '/pedido?origen=' + code],
+  ['WhatsApp', null],
+  ['Instagram', 'https://instagram.com/costaclean.malaga'],
+];
+
+function card(q) {
+  const el = document.createElement('section'); el.className = 'card qr';
+  el.innerHTML = `
+    <img src="/api/qr/${q.code}.svg" alt="QR ${CC.esc(q.name)}">
+    <div>
+      <h2>${CC.esc(q.name)}</h2>
+      <div class="url">${CC.esc(q.url.replace(/^https?:\/\//, ''))}</div>
+      <div class="stats"><span><b>${q.scans}</b>escaneos</span><span><b>${q.scans_7d}</b>últimos 7 días</span><span><b style="font-size:14px;padding-top:4px">${CC.ago(q.last_scan)}</b>último</span></div>
+    </div>
+    <div class="full">
+      <label>Lleva a</label>
+      <input class="target" value="${CC.esc(q.target)}">
+      <div class="quick">${QUICK(q.code).map(([t, u], i) => `<button class="secondary" data-i="${i}">${t}</button>`).join('')}</div>
+      <div class="row2">
+        <button class="save">Guardar destino</button>
+        <a class="btn secondary" href="/q/${q.code}" target="_blank">Probar</a>
+        <a class="btn secondary" href="/api/qr/${q.code}.svg?download=1">SVG</a>
+        <a class="btn secondary" href="/api/qr/${q.code}.png?download=1">PNG</a>
+      </div>
+      <div class="small muted" style="margin-top:6px">Cambiado ${CC.ago(q.updated_at)}</div>
+    </div>`;
+  const inp = el.querySelector('.target');
+  el.querySelectorAll('.quick button').forEach((b) => b.onclick = () => {
+    const [, u] = QUICK(q.code)[b.dataset.i];
+    if (u) { inp.value = u; return; }
+    const n = prompt('Número de WhatsApp con prefijo (34…):', '34711290803'); if (!n) return;
+    inp.value = waLink(n, 'Hola, quiero pedir una recogida de Costa Clean (vengo del QR: ' + q.name + ')');
+  });
+  el.querySelector('.save').onclick = async () => {
+    try { await send('/api/qr/' + q.code, 'PUT', { target: inp.value }); CC.toast('Guardado: el QR ya lleva al destino nuevo'); load(); }
+    catch (e) { CC.toast(e.message); }
+  };
+  return el;
+}
+
+async function load() {
+  const r = await CC.api('/api/qr');
+  document.getElementById('aviso').hidden = r.fixed;
+  document.getElementById('ejemplo').textContent = r.publicUrl.replace(/^https?:\/\//, '') + '/q/buzon';
+  const list = document.getElementById('list'); list.innerHTML = '';
+  r.codes.forEach((q) => list.appendChild(card(q)));
+}
+document.getElementById('nAdd').onclick = async () => {
+  const name = document.getElementById('nName').value, code = document.getElementById('nCode').value, target = document.getElementById('nTarget').value || '/landing';
+  try { await send('/api/qr', 'POST', { name, code, target }); CC.toast('QR creado'); ['nName', 'nCode', 'nTarget'].forEach((id) => document.getElementById(id).value = ''); load(); }
+  catch (e) { CC.toast(e.message); }
+};
+document.getElementById('nName').oninput = (e) => {
+  const c = document.getElementById('nCode');
+  if (!c.dataset.touched) c.value = e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+};
+document.getElementById('nCode').oninput = (e) => { e.target.dataset.touched = 1; };
+load();
+</script>
+</body></html>
