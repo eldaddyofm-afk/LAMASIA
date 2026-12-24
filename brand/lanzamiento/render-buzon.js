@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const D = '/home/user/LAMASIA/brand/lanzamiento', S='/tmp/claude-0/-home-user-LAMASIA/20c7de75-cac9-5ac4-b8b6-ef5a8a66b721/scratchpad';
+const D = '/home/user/LAMASIA/brand/lanzamiento', S=process.env.SHOTS || require('node:os').tmpdir();
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1000, height: 1300 }, deviceScaleFactor: 3 });
   const errs=[]; p.on('pageerror', e => errs.push(e.message));

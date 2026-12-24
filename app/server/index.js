@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('node:path');
 const { db, STATUSES, SCENTS, PRICING, bagFor, priceFor } = require('./db');
 const { optimize, HUB } = require('./routing');
+const { setupQr } = require('./qr');
 
 const app = express();
 app.use(express.json());
@@ -11,6 +12,9 @@ app.use('/brand', express.static(path.join(__dirname, '..', '..', 'brand')));
 app.use('/docs', express.static(path.join(__dirname, '..', '..', 'docs')));
 app.get('/landing', (_req, res) => res.sendFile(path.join(__dirname, '..', '..', 'brand', 'landing.html')));
 app.get('/en', (_req, res) => res.sendFile(path.join(__dirname, '..', '..', 'brand', 'en', 'landing.html')));
+
+// ---------- QR editables (/q/<codigo> redirige al destino que se elija en /qr) ----------
+setupQr(app, db);
 
 // ---------- Server-Sent Events: posiciones de riders y cambios de pedidos en vivo ----------
 const sseClients = new Set();
@@ -28,7 +32,7 @@ function broadcast(event, data) {
   const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
   for (const c of sseClients) c.write(msg);
 }
-setInterval(() => { for (const c of sseClients) c.write(': ping\n\n'); }, 25000);
+setInterval(() => { for (const c of sseClients) c.write(': ping\n\n'); }, 25000).unref();
 
 // ---------- Meta ----------
 app.get('/api/meta', (_req, res) => {
@@ -227,9 +231,12 @@ app.get('/api/summary', (_req, res) => {
 });
 
 // Páginas limpias (sin .html)
-for (const p of ['panel', 'mapa', 'rider', 'hub', 'calculadora', 'pedido', 'recursos']) {
+for (const p of ['panel', 'mapa', 'rider', 'hub', 'calculadora', 'pedido', 'recursos', 'qr']) {
   app.get(`/${p}`, (_req, res) => res.sendFile(path.join(__dirname, '..', 'public', `${p}.html`)));
 }
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Costa Clean Ops escuchando en http://localhost:${PORT}`));
+module.exports = app;
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`Costa Clean Ops escuchando en http://localhost:${PORT}`));
+}
