@@ -22,13 +22,14 @@
 <main>
   <h1>QR editables</h1>
   <div class="card how">
-    <b>Cómo funcionan.</b> El QR impreso no lleva a la web directamente: lleva a una dirección corta fija (<span class="url" id="ejemplo">costaclean.es/q/buzon</span>) y desde aquí decidís a dónde redirige.
+    <b>Cómo funcionan.</b> El QR impreso no lleva a la web directamente: lleva a una dirección corta fija (<span class="url" id="ejemplo">vuestro-dominio/q/buzon</span>) y desde aquí decidís a dónde redirige.
     <ol>
       <li>Cambia el destino y pulsa <b>Guardar</b>. Al momento, todos los QR ya impresos llevan al sitio nuevo.</li>
       <li>Cada impreso tiene su propio QR, así veis cuántos escaneos trae la tarjeta, el flyer o la pegatina.</li>
       <li>Descarga el QR en SVG (imprenta) o PNG (redes, Canva). El dibujo del QR no cambia nunca aunque cambie el destino.</li>
     </ol>
   </div>
+  <div class="card" id="aviso" hidden style="margin-bottom:12px;border-left:4px solid var(--bad)"><b>No imprimáis todavía estos QR.</b> Falta configurar vuestro dominio (PUBLIC_URL) al subir la app a internet. Hasta entonces solo sirven para probar.</div>
   <div class="qrs" id="list"></div>
   <div class="card" style="margin-top:12px">
     <h2 style="margin-top:0">Nuevo QR</h2>
@@ -45,7 +46,6 @@ CC.nav('qr'); CC.live({});
 const KEY_STORE = 'cc-admin-key';
 const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } };
 const setKey = (k) => { try { localStorage.setItem(KEY_STORE, k); } catch {} };
-let isProtected = false;
 
 async function send(path, method, body) {
   for (let intento = 0; intento < 2; intento++) {
@@ -90,7 +90,7 @@ function card(q) {
   el.querySelectorAll('.quick button').forEach((b) => b.onclick = () => {
     const [, u] = QUICK(q.code)[b.dataset.i];
     if (u) { inp.value = u; return; }
-    const n = prompt('Número de WhatsApp con prefijo (34…):', '34600000000'); if (!n) return;
+    const n = prompt('Número de WhatsApp con prefijo (34…):', '34711290803'); if (!n) return;
     inp.value = waLink(n, 'Hola, quiero pedir una recogida de Costa Clean (vengo del QR: ' + q.name + ')');
   });
   el.querySelector('.save').onclick = async () => {
@@ -102,7 +102,7 @@ function card(q) {
 
 async function load() {
   const r = await CC.api('/api/qr');
-  isProtected = r.protected;
+  document.getElementById('aviso').hidden = r.fixed;
   document.getElementById('ejemplo').textContent = r.publicUrl.replace(/^https?:\/\//, '') + '/q/buzon';
   const list = document.getElementById('list'); list.innerHTML = '';
   r.codes.forEach((q) => list.appendChild(card(q)));

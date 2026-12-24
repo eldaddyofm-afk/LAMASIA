@@ -32,6 +32,6 @@ Fixed hashtags (paste as the first comment): #Malaga #MalagaSpain #LaundryMalaga
 
 ## To do
 
-- Replace +34 600 000 000 with the real WhatsApp number in story-01 (file `templates.html`) and export again.
+- WhatsApp number in story-01: +34 711 290 803 (file `templates.html`).
 - Add real photos as soon as there is product: these pieces are typographic for now.
 - The expat and digital-nomad community in Málaga is a natural first audience for the English account: Soho, Malagueta and the coworking spaces.

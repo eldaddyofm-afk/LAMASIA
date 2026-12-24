@@ -32,5 +32,5 @@ Hashtags fijos (copiar en el primer comentario): #Malaga #MálagaCiudad #Lavande
 
 ## Pendiente
 
-- Sustituir 600 000 000 por el WhatsApp real en story-01 (archivo `plantillas.html`, línea de la story 1) y volver a exportar.
+- WhatsApp de la story-01: 711 290 803 (archivo `plantillas.html`, línea de la story 1).
 - Añadir fotos reales en cuanto haya producto: ahora las piezas son tipográficas.

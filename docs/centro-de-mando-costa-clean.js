@@ -24,7 +24,7 @@
       id: uid(), nombre: 'Validar demanda (semanas 1-2)', estado: 'activo', tocado: hoy(),
       notas: 'Antes de comprar nada: 30 pre-reservas y 10 pedidos reales cronometrados.',
       tareas: [
-        tc('Contratar WhatsApp Business y sustituir el 600 000 000 en landing, tarjetas y kit', 2),
+        tc('Activar WhatsApp Business en el 711 290 803', 2),
         tc('Compartir la landing y la beta desde el menú Share para que se abran sin cuenta', 1),
         tc('Registrar el dominio y apuntarlo a la landing; regenerar el QR', 7),
         tc('Abrir el Instagram con el avatar y publicar los 3 primeros posts del calendario', 3),
@@ -106,5 +106,5 @@ Competencia: Mr Jeff 8 kg 17 € (solo lavado y doblado) · Washrocks 5 kg 20,95
 
 Marca: percha con ola. Mar #0B7A8A · Mar profundo #075B67 · Arena #F6EFE4 · Sol #F6C66B · Coral #F26B4E · Tinta #1D2A30. Outfit + Nunito Sans. Todo el material (ES y EN) en la carpeta brand/ del repositorio y en la pestaña Recursos de la app.
 
-Pendiente: el WhatsApp 600 000 000 es un marcador; dominio y correo hola@costaclean.es provisionales; landing y beta en privado hasta compartirlas.`;
+Pendiente: dominio y correo hola@costaclean.es provisionales; landing y beta en privado hasta compartirlas.`;
 

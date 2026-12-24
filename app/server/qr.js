@@ -24,7 +24,9 @@ function cleanTarget(t) {
 }
 
 function setupQr(app, db, opts = {}) {
-  const publicUrl = (opts.publicUrl || process.env.PUBLIC_URL || 'https://costaclean.es').replace(/\/+$/, '');
+  // Sin PUBLIC_URL se usa la dirección desde la que se abre la app: nunca un dominio que no sea vuestro.
+  const fixedUrl = (opts.publicUrl || process.env.PUBLIC_URL || '').replace(/\/+$/, '');
+  const baseUrl = (req) => fixedUrl || `${req.protocol}://${req.get('host')}`;
   const adminKey = opts.adminKey ?? process.env.ADMIN_KEY ?? '';
 
   db.exec(`
@@ -45,14 +47,14 @@ function setupQr(app, db, opts = {}) {
   const ins = db.prepare('INSERT OR IGNORE INTO qr_codes (code, name, target) VALUES (?, ?, ?)');
   for (const s of SEED) ins.run(...s);
 
-  const shortUrl = (code) => `${publicUrl}/q/${code}`;
+  const shortUrl = (req, code) => `${baseUrl(req)}/q/${code}`;
   const LIST = `
     SELECT q.*,
       (SELECT COUNT(*) FROM qr_scans s WHERE s.code = q.code) AS scans,
       (SELECT COUNT(*) FROM qr_scans s WHERE s.code = q.code AND s.at >= datetime('now', '-7 days')) AS scans_7d,
       (SELECT MAX(at) FROM qr_scans s WHERE s.code = q.code) AS last_scan
     FROM qr_codes q`;
-  const withUrl = (r) => r && { ...r, url: shortUrl(r.code) };
+  const withUrl = (req, r) => r && { ...r, url: shortUrl(req, r.code) };
 
   // Cambiar destinos solo con la clave de administración, si está configurada (ADMIN_KEY).
   const guard = (req, res, next) => {
@@ -70,8 +72,8 @@ function setupQr(app, db, opts = {}) {
     res.redirect(302, q.target);
   });
 
-  app.get('/api/qr', (_req, res) => {
-    res.json({ publicUrl, protected: !!adminKey, codes: db.prepare(LIST + ' ORDER BY q.created_at, q.code').all().map(withUrl) });
+  app.get('/api/qr', (req, res) => {
+    res.json({ publicUrl: baseUrl(req), fixed: !!fixedUrl, protected: !!adminKey, codes: db.prepare(LIST + ' ORDER BY q.created_at, q.code').all().map((r) => withUrl(req, r)) });
   });
 
   app.post('/api/qr', guard, (req, res) => {
@@ -82,7 +84,7 @@ function setupQr(app, db, opts = {}) {
     if (!target) return res.status(400).json({ error: 'El destino tiene que ser una web (https://…) o una ruta como /landing' });
     if (db.prepare('SELECT 1 FROM qr_codes WHERE code = ?').get(code)) return res.status(409).json({ error: 'Ese código ya existe' });
     db.prepare('INSERT INTO qr_codes (code, name, target) VALUES (?, ?, ?)').run(code, name.slice(0, 80), target);
-    res.status(201).json(withUrl(db.prepare(LIST + ' WHERE q.code = ?').get(code)));
+    res.status(201).json(withUrl(req, db.prepare(LIST + ' WHERE q.code = ?').get(code)));
   });
 
   app.put('/api/qr/:code', guard, (req, res) => {
@@ -93,7 +95,7 @@ function setupQr(app, db, opts = {}) {
     if (!target) return res.status(400).json({ error: 'El destino tiene que ser una web (https://…) o una ruta como /landing' });
     const name = req.body?.name === undefined ? cur.name : (String(req.body.name).trim().slice(0, 80) || cur.name);
     db.prepare("UPDATE qr_codes SET target = ?, name = ?, updated_at = datetime('now') WHERE code = ?").run(target, name, code);
-    res.json(withUrl(db.prepare(LIST + ' WHERE q.code = ?').get(code)));
+    res.json(withUrl(req, db.prepare(LIST + ' WHERE q.code = ?').get(code)));
   });
 
   // Imagen del QR (siempre codifica la dirección corta, nunca el destino).
@@ -105,7 +107,7 @@ function setupQr(app, db, opts = {}) {
   app.get('/api/qr/:code.svg', async (req, res) => {
     const code = String(req.params.code).toLowerCase();
     if (!db.prepare('SELECT 1 FROM qr_codes WHERE code = ?').get(code)) return res.status(404).end();
-    const svg = await QRCode.toString(shortUrl(code), { ...qrOpts(req), type: 'svg' });
+    const svg = await QRCode.toString(shortUrl(req, code), { ...qrOpts(req), type: 'svg' });
     res.type('image/svg+xml');
     if (req.query.download) res.attachment(`qr-${code}.svg`);
     res.send(svg);
@@ -113,7 +115,7 @@ function setupQr(app, db, opts = {}) {
   app.get('/api/qr/:code.png', async (req, res) => {
     const code = String(req.params.code).toLowerCase();
     if (!db.prepare('SELECT 1 FROM qr_codes WHERE code = ?').get(code)) return res.status(404).end();
-    const png = await QRCode.toBuffer(shortUrl(code), { ...qrOpts(req), type: 'png', width: 1200 });
+    const png = await QRCode.toBuffer(shortUrl(req, code), { ...qrOpts(req), type: 'png', width: 1200 });
     res.type('png');
     if (req.query.download) res.attachment(`qr-${code}.png`);
     res.send(png);

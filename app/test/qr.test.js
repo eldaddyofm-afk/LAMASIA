@@ -18,7 +18,7 @@ const put = (code, body, key = 'secreta') => fetch(`${base}/api/qr/${code}`, { m
 
 test('destinos válidos e inválidos', () => {
   assert.equal(cleanTarget('/landing?origen=buzon'), '/landing?origen=buzon');
-  assert.equal(cleanTarget('https://wa.me/34600000000'), 'https://wa.me/34600000000');
+  assert.equal(cleanTarget('https://wa.me/34711290803'), 'https://wa.me/34711290803');
   for (const bad of ['javascript:alert(1)', '//evil.com', '/\\evil.com', 'ftp://x', '', null]) assert.equal(cleanTarget(bad), null, String(bad));
 });
 
