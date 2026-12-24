@@ -35,17 +35,6 @@ img { max-width:100%; display:block; }
 .shot { border:1px solid var(--linea); border-radius:3mm; overflow:hidden; background:#fff; }
 .url { font-family:Outfit; font-weight:600; color:var(--mar); word-break:break-all; }
 .page.mar .url { color:#fff; }
-/* tarjetas a tamaño real 85x55 mm */
-.tarjeta { width:85mm; height:55mm; border-radius:3mm; overflow:hidden; position:relative; box-shadow:0 3mm 8mm rgba(0,0,0,.12); }
-.tarjeta.front { background:var(--mar); color:#fff; padding:7mm; }
-.tarjeta.front .logo { width:46mm; }
-.tarjeta.front .claim { position:absolute; left:7mm; bottom:7mm; font-family:Outfit; font-size:9pt; line-height:1.25; width:60mm; }
-.tarjeta.front .mark { position:absolute; right:-6mm; bottom:-6mm; width:30mm; opacity:.18; }
-.tarjeta.back { background:var(--arena); color:var(--tinta); padding:6mm 7mm; display:grid; grid-template-columns:1fr 30mm; gap:4mm; align-items:center; }
-.tarjeta.back .qr { width:30mm; height:30mm; background:#fff; border-radius:2mm; padding:1.5mm; }
-.tarjeta.back h4 { font-size:11pt; color:var(--maro); margin-bottom:1.5mm; }
-.tarjeta.back p { font-size:8pt; margin:0 0 1mm; line-height:1.35; color:var(--bruma); }
-.tarjeta.back .tel { font-family:Outfit; font-weight:700; font-size:10pt; color:var(--tinta); white-space:nowrap; }
 .etiqueta { width:100mm; height:60mm; background:#fff; border:1px solid var(--linea); border-radius:2mm; padding:5mm; display:grid; grid-template-columns:1fr 22mm; gap:3mm; font-size:8pt; }
 .etiqueta .big { font-family:Outfit; font-weight:700; font-size:12.5pt; white-space:nowrap; color:var(--maro); }
 .etiqueta .row { display:flex; justify-content:space-between; gap:2mm; white-space:nowrap; border-bottom:1px dashed var(--linea); padding:1mm 0; }
@@ -55,14 +44,26 @@ img { max-width:100%; display:block; }
 .kpi b { font-family:Outfit; font-size:20pt; font-weight:800; display:block; color:var(--maro); line-height:1; }
 .kpi span { font-size:9pt; color:var(--bruma); }
 .type-sample { font-size:30pt; line-height:1.05; }
-</style></head><body>
+
+/* identidad 2: Sol, símbolos de etiqueta y costura */
+.page.mar{background:var(--sol);color:var(--maro)}.page.mar h2,.page.mar .eyebrow,.page.mar .url,.page.mar .foot{color:var(--maro)}
+.eyebrow,.foot,th{letter-spacing:0;text-transform:none}.eyebrow{font-size:11pt;color:var(--maro)}.foot{font-size:9pt}th{font-size:9.5pt}
+.big3 div{display:grid;grid-template-columns:44mm 1fr;gap:9mm;align-items:center;height:41mm;font:800 48pt/1 Outfit;letter-spacing:-.03em;white-space:nowrap}.big3 svg{width:44mm;display:block}
+.seam{position:absolute;left:0;right:0;border-top:.7mm dashed var(--maro);opacity:.55}
+.trio{display:flex;gap:8mm;padding:5mm 6mm;font:800 15pt/1 Outfit;color:var(--maro);align-items:center}.trio span{display:flex;align-items:center;gap:2.5mm;white-space:nowrap}.trio svg{width:15mm;display:block}
+.tj{width:82mm;box-shadow:0 1mm 5mm rgba(0,0,0,.16)}
+.aro{display:grid;grid-template-columns:repeat(6,1fr);font:600 9pt/1.15 Outfit}.aro div{height:24mm;padding:2.5mm;display:flex;align-items:flex-end}
+</style>
+<script src="sistema.js"></script></head><body>
 
 <!-- 1 PORTADA -->
 <div class="page mar">
-  <img src="logo-horizontal-blanco.png" style="width:120mm;margin-top:40mm">
-  <h1 style="margin-top:34mm;font-size:40pt;max-width:160mm">Kit de marca<br>y lanzamiento</h1>
-  <p style="margin-top:8mm;font-size:14pt;max-width:150mm;color:rgba(255,255,255,.9)">Identidad, tarjetas con QR, etiquetas, landing y beta de la app de operaciones. Málaga, noviembre de 2026.</p>
-  <div class="foot"><span>Costa Clean</span><span>Versión 1.0 · uso interno</span></div>
+  <div class="big3"><div><i data-i="tub" data-x="#F6C66B"></i>No laves</div><div><i data-i="iron" data-x="#F6C66B"></i>No planches</div><div><i data-i="clock" data-x="#F6C66B"></i>No esperes</div></div>
+  <div class="seam" style="top:152mm"></div>
+  <h1 style="position:absolute;left:18mm;top:166mm;font-size:38pt">Kit de marca<br>y lanzamiento</h1>
+  <p style="position:absolute;left:18mm;top:202mm;font-size:13pt;max-width:135mm">Identidad, símbolos, tarjetas con QR, etiquetas, web y beta de la app de operaciones. Málaga, diciembre de 2026.</p>
+  <img src="logo-horizontal.png" style="width:86mm;position:absolute;left:18mm;bottom:24mm">
+  <div class="foot"><span>Costa Clean</span><span>Versión 2.0 · uso interno</span></div>
 </div>
 
 <!-- 2 QUÉ HAY -->
@@ -71,19 +72,19 @@ img { max-width:100%; display:block; }
   <h2>Qué hay en este kit y dónde está cada cosa</h2>
   <table>
     <tr><th style="width:52mm">Pieza</th><th>Dónde</th><th style="width:48mm">Estado</th></tr>
-    <tr><td>Landing pública</td><td class="url">https://claude.ai/artifact/XY5qdLNjMMMFZmKzATrpKw</td><td>Publicada. Hay que compartirla desde el menú Share para que la vea cualquiera.</td></tr>
-    <tr><td>Beta de la app de operaciones</td><td class="url">https://claude.ai/artifact/4mTka28BJN6Zn84yWCDgqv</td><td>Publicada. Demo sin servidor; los datos se guardan en el navegador de cada uno.</td></tr>
+    <tr><td>Web para clientes</td><td class="url">https://claude.ai/artifact/XY5qdLNjMMMFZmKzATrpKw</td><td>Creada y privada. Compartidla desde el menú Share para que la vea cualquiera.</td></tr>
+    <tr><td>Beta de la app de operaciones</td><td class="url">https://claude.ai/artifact/4mTka28BJN6Zn84yWCDgqv</td><td>Creada y privada. Demo sin servidor; los datos se guardan en el navegador de cada uno.</td></tr>
     <tr><td>App completa (con servidor, GPS real)</td><td class="mono">repositorio LAMASIA · carpeta app/</td><td>Lista para desplegar en un VPS con HTTPS.</td></tr>
     <tr><td>Plan de negocio</td><td class="mono">docs/plan-negocio.md</td><td>Completo, con fuentes.</td></tr>
     <tr><td>Logos (SVG y PNG)</td><td class="mono">brand/logo-horizontal · logo-vertical · logo-mark · versiones blanco y negro · avatar · favicon</td><td>Vectorial con texto en trazados, listos para imprenta.</td></tr>
-    <tr><td>QR a la landing</td><td class="mono">brand/qr-landing.svg · .png</td><td>Apunta a la landing. Si cambiáis de dominio, hay que regenerarlo.</td></tr>
-    <tr><td>Tarjetas de visita</td><td class="mono">brand/tarjetas-visita.pdf (A4, 10 por hoja, anverso y reverso)</td><td>Falta poner el teléfono real.</td></tr>
+    <tr><td>QR de WhatsApp</td><td class="mono">brand/qr/ (svg y png, uno por pieza)</td><td>Cada uno abre el chat con un mensaje distinto: así sabéis de dónde viene cada cliente.</td></tr>
+    <tr><td>Tarjetas de visita</td><td class="mono">brand/tarjetas-visita.pdf (A4, 10 por hoja, anverso y reverso)</td><td>Con el 711 290 803. Tarjeta de buzones aparte, en brand/lanzamiento.</td></tr>
     <tr><td>Este documento</td><td class="mono">brand/kit-marca.pdf</td><td></td></tr>
   </table>
-  <h3>Tres cosas que hay que cambiar antes de imprimir nada</h3>
+  <h3>Tres comprobaciones antes de imprimir nada</h3>
   <p>1. El número de WhatsApp. En todas las piezas aparece <b>711 290 803</b>. Comprobad que tiene WhatsApp Business activo antes de imprimir.</p>
-  <p>2. El dominio. Las piezas enlazan a la landing publicada; cuando tengáis costaclean.es (o similar), apuntad el dominio a la landing y regenerad el QR.</p>
-  <p>3. El correo hola@costaclean.es es provisional.</p>
+  <p>2. El QR. Escaneadlo con dos móviles: tiene que abrir WhatsApp con el mensaje ya escrito. No depende de ninguna web.</p>
+  <p>3. Sin web ni correo en los impresos hasta que tengáis un dominio a vuestro nombre. Tampoco precios: solo están en la web y en el chat.</p>
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>2</span></div>
 </div>
 
@@ -104,9 +105,9 @@ img { max-width:100%; display:block; }
     <div class="no"><b>No</b>Ni jerga técnica ("proceso de higienización textil"), ni gracietas forzadas, ni exclamaciones en cadena, ni promesas vagas ("calidad premium garantizada"). Nunca "lavandería industrial".</div>
   </div>
   <h3>Frases de marca</h3>
-  <p><b>Claim principal:</b> Planchada, envasada al vacío y con tu aroma. En tu puerta.</p>
-  <p><b>Corto:</b> La ropa como te gustaría que estuviera siempre.</p>
-  <p><b>Para la bici y la bolsa:</b> Llevamos tu ropa a dar una vuelta.</p>
+  <p><b>Fuera de la bolsa:</b> No laves. No planches. No esperes.</p>
+  <p><b>Dentro de la bolsa:</b> Lavada. Planchada. Aquí.</p>
+  <p><b>Explicación:</b> Recogemos tu ropa y te la devolvemos planchada y al vacío en 24-48 h.</p>
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>3</span></div>
 </div>
 
@@ -116,9 +117,9 @@ img { max-width:100%; display:block; }
   <h2>La percha y la ola: una sola línea, dos ideas</h2>
   <div class="grid g2" style="align-items:center">
     <div class="card" style="padding:10mm"><img src="logo-horizontal.png"></div>
-    <div class="card" style="background:var(--mar);padding:10mm"><img src="logo-horizontal-blanco.png"></div>
+    <div class="card" style="background:var(--sol);border:0;padding:10mm"><img src="logo-horizontal.png"></div>
     <div class="card"><div style="display:flex;gap:8mm;align-items:center;margin-bottom:4mm"><img src="logo-mark.png" style="width:26mm"><img src="logo-mark.png" style="width:16mm"><img src="logo-mark.png" style="width:9mm"></div><div style="font-size:9.5pt;color:var(--bruma)">Símbolo solo: avatar de WhatsApp e Instagram (brand/avatar.svg), favicon, pegatinas pequeñas. Tamaño mínimo 8 mm / 24 px.</div></div>
-    <div class="card"><h3 style="margin-top:0">Reglas</h3><p style="font-size:10pt">El símbolo es una percha cuya barra es una ola: ropa cuidada y costa en un trazo. Grosor de línea único, nunca relleno.<br>Área de respeto: la altura del gancho por cada lado.<br>Símbolo en Mar y texto en Tinta sobre claros; todo en blanco sobre Mar o sobre foto con capa Mar al 70 %.<br>Versiones: horizontal (preferida), vertical (cuadrados y redes), símbolo solo (avatar, favicon, etiquetas pequeñas). Texto en trazados: la imprenta no necesita la fuente.</p></div>
+    <div class="card"><h3 style="margin-top:0">Reglas</h3><p style="font-size:10pt">El símbolo es una percha cuya barra es una ola: ropa cuidada y costa en un trazo. Grosor de línea único, nunca relleno.<br>Área de respeto: la altura del gancho por cada lado.<br>Símbolo en Mar y texto en Tinta sobre claros; sobre Sol, el mismo logo o todo en Mar profundo; sobre Mar profundo, todo en Sol o en blanco.<br>Versiones: horizontal (preferida), vertical (cuadrados y redes), símbolo solo (avatar, favicon, etiquetas pequeñas). Texto en trazados: la imprenta no necesita la fuente.</p></div>
   </div>
   <h3>Usos incorrectos</h3>
   <div class="grid g4" style="font-size:9pt;color:var(--bruma)">
@@ -131,28 +132,23 @@ img { max-width:100%; display:block; }
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>4</span></div>
 </div>
 
-<!-- 5 COLORES -->
+<!-- 5 COLOR -->
 <div class="page">
   <div class="eyebrow">Color</div>
-  <h2>Mar, arena, sol y un toque de coral</h2>
-  <div class="grid g3">
-    <div class="sw" style="background:#0B7A8A;color:#fff"><b>Mar</b><span>#0B7A8A · RGB 11 122 138 · CMYK 92 12 36 2<br>Color principal. Logo, titulares, fondos.</span></div>
-    <div class="sw" style="background:#075B67;color:#fff"><b>Mar profundo</b><span>#075B67 · RGB 7 91 103<br>Texto sobre arena, QR, hover.</span></div>
-    <div class="sw" style="background:#F6EFE4;color:#1D2A30;border:1px solid #E3DACB"><b>Arena</b><span>#F6EFE4 · RGB 246 239 228<br>Fondo de página y reversos. Nunca para texto.</span></div>
-    <div class="sw" style="background:#F6C66B;color:#1D2A30"><b>Sol</b><span>#F6C66B · RGB 246 198 107<br>Acentos pequeños: etiquetas, iconos, detalles.</span></div>
-    <div class="sw" style="background:#F26B4E;color:#fff"><b>Coral</b><span>#F26B4E · RGB 242 107 78 · CMYK 0 70 65 0<br>Un solo uso: el botón de pedir. Nada más.</span></div>
-    <div class="sw" style="background:#1D2A30;color:#fff"><b>Tinta</b><span>#1D2A30 · RGB 29 42 48<br>Texto y el nombre en el logo.</span></div>
+  <h2>Sol, mar y una cruz roja</h2>
+  <div class="grid g3" style="gap:3mm">
+    <div class="sw" style="border-radius:0;background:#F6C66B;color:#075B67"><b>Sol</b><span style="opacity:1">#F6C66B · RGB 246 198 107<br>El color que se ve de lejos. Fondo de tarjetas, flyer, web y pegatinas.</span></div><div class="sw" style="border-radius:0;background:#075B67;color:#fff"><b>Mar profundo</b><span style="opacity:1">#075B67 · RGB 7 91 103<br>Símbolos, titulares, QR y la banda del WhatsApp.</span></div><div class="sw" style="border-radius:0;background:#FFFFFF;color:#1D2A30;border:1px solid #DCD3C2"><b>Blanco</b><span style="opacity:1">#FFFFFF · RGB 255 255 255<br>Donde hay que leer o escribir: reversos y hoja de gracias.</span></div><div class="sw" style="border-radius:0;background:#F6EFE4;color:#1D2A30;border:1px solid #DCD3C2"><b>Arena</b><span style="opacity:1">#F6EFE4 · RGB 246 239 228<br>Fondo de apoyo en web y documentos.</span></div><div class="sw" style="border-radius:0;background:#D9472A;color:#fff"><b>Rojo de cruz</b><span style="opacity:1">#D9472A · RGB 217 71 42<br>Un solo uso: tachar los símbolos. Nunca en botones ni textos.</span></div><div class="sw" style="border-radius:0;background:#1D2A30;color:#fff"><b>Tinta</b><span style="opacity:1">#1D2A30 · RGB 29 42 48<br>Texto corrido y el nombre en el logo.</span></div>
   </div>
   <h3>Proporción</h3>
-  <div style="display:flex;height:12mm;border-radius:3mm;overflow:hidden;font-family:Outfit;font-size:8.5pt;color:#fff">
-    <div style="flex:45;background:#F6EFE4;color:#1D2A30;display:grid;place-items:center">Arena 45 %</div><div style="flex:30;background:#fff;color:#1D2A30;display:grid;place-items:center;border:1px solid #E3DACB">Blanco 30 %</div><div style="flex:18;background:#0B7A8A;display:grid;place-items:center">Mar 18 %</div><div style="flex:4;background:#F6C66B"></div><div style="flex:3;background:#F26B4E"></div>
+  <div style="display:flex;height:14mm;font:600 9pt Outfit">
+    <div style="flex:45;background:#F6C66B;color:#075B67;display:grid;place-items:center">Sol 45 %</div><div style="flex:30;border-block:1px solid #DCD3C2;display:grid;place-items:center">Blanco 30 %</div><div style="flex:17;background:#075B67;color:#fff;display:grid;place-items:center;text-align:center">Mar profundo 17 %</div><div style="flex:6;background:#F6EFE4"></div><div style="flex:2;background:#D9472A"></div>
   </div>
-  <p style="margin-top:4mm;font-size:10pt;color:var(--bruma)">Los fondos son claros y cálidos; el Mar aparece en bloques grandes pero pocos; Sol y Coral son acentos. Si una pieza tiene más de un elemento coral, sobra uno.</p>
-  <h3>Aromas: etiquetas de color para las bolsas</h3>
-  <div class="grid g3" style="font-size:9.5pt">
-    <div class="card" style="border-left:3mm solid #6FB7C4">Brisa marina</div><div class="card" style="border-left:3mm solid #9A8CC9">Lavanda</div><div class="card" style="border-left:3mm solid #D9D4C7">Algodón limpio</div>
-    <div class="card" style="border-left:3mm solid #F2B33D">Cítrico mediterráneo</div><div class="card" style="border-left:3mm solid #E8A6B8">Jazmín de Málaga</div><div class="card" style="border-left:3mm solid #B8C4C9">Sin perfume</div>
-  </div>
+  <p style="margin-top:3mm;font-size:10pt">Cada pieza tiene un solo color dominante. El Mar original (#0B7A8A) se queda en el logo y en la app. El rojo aparece siempre encima de un símbolo.</p>
+  <h3>Los símbolos</h3>
+  <div class="trio" style="background:#F6C66B"><span><i data-i="tub" data-x="#F6C66B"></i>No laves</span><span><i data-i="iron" data-x="#F6C66B"></i>No planches</span><span><i data-i="clock" data-x="#F6C66B"></i>No esperes</span></div><p style="font-size:10pt;margin:2mm 0 4mm">Tachados, fuera de la bolsa: lo que el cliente deja de hacer.</p>
+  <div class="trio" style="border:1px solid #DCD3C2"><span><i data-i="tub"></i>Lavada</span><span><i data-i="iron"></i>Planchada</span><span><i data-i="clock"></i>Aquí</span></div><p style="font-size:10pt;margin:2mm 0 0">Sin tachar, dentro de la bolsa: lo que ya está hecho.</p>
+  <h3>Los seis aromas</h3>
+  <div class="aro"><div style="background:#6FB7C4">Brisa marina</div><div style="background:#9A8CC9">Lavanda</div><div style="background:#D9D4C7">Algodón limpio</div><div style="background:#F2B33D">Cítrico mediterráneo</div><div style="background:#E8A6B8">Jazmín de Málaga</div><div style="background:#FFFFFF;border:1px solid #DCD3C2">Sin perfume</div></div>
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>5</span></div>
 </div>
 
@@ -167,9 +163,9 @@ img { max-width:100%; display:block; }
   <h3>Escala</h3>
   <table>
     <tr><th>Uso</th><th>Fuente</th><th>Tamaño web</th><th>Ejemplo</th></tr>
-    <tr><td>Titular principal</td><td>Outfit 800</td><td class="n">48-60 px</td><td style="font-family:Outfit;font-weight:800;font-size:18pt">Tu ropa vuelve planchada.</td></tr>
-    <tr><td>Título de sección</td><td>Outfit 700</td><td class="n">30-38 px</td><td style="font-family:Outfit;font-weight:700;font-size:14pt">Por bolsa, sin sorpresas.</td></tr>
-    <tr><td>Etiqueta</td><td>Outfit 600, mayúsculas, +14 % de espaciado</td><td class="n">13 px</td><td class="eyebrow" style="margin:0">Lavandería a domicilio · Málaga</td></tr>
+    <tr><td>Titular principal</td><td>Outfit 800</td><td class="n">48-60 px</td><td style="font-family:Outfit;font-weight:800;font-size:18pt">No laves.</td></tr>
+    <tr><td>Título de sección</td><td>Outfit 700</td><td class="n">30-38 px</td><td style="font-family:Outfit;font-weight:700;font-size:14pt">Tu calle tiene su día.</td></tr>
+    <tr><td>Etiqueta</td><td>Outfit 600, minúsculas</td><td class="n">13 px</td><td class="eyebrow" style="margin:0">Lavandería a domicilio · Málaga</td></tr>
     <tr><td>Texto</td><td>Nunito Sans 400</td><td class="n">17 px</td><td>Recogida y entrega en una franja de dos horas que eliges tú.</td></tr>
     <tr><td>Precio</td><td>Outfit 800, números tabulares</td><td class="n">44 px</td><td style="font-family:Outfit;font-weight:800;font-size:18pt">36,90 €</td></tr>
   </table>
@@ -178,16 +174,18 @@ img { max-width:100%; display:block; }
 
 <!-- 7 TARJETAS -->
 <div class="page arena">
-  <div class="eyebrow">Tarjetas de visita · 85 × 55 mm a tamaño real</div>
-  <h2>El QR lleva a la landing para pedir en el momento</h2>
-  <div style="display:flex;gap:10mm;flex-wrap:wrap;margin-top:6mm">
-    <div class="tarjeta front"><img class="logo" src="logo-horizontal-blanco.png"><div class="claim">Planchada, envasada al vacío<br>y con tu aroma. En tu puerta.</div><img class="mark" src="logo-mark.png"></div>
-    <div class="tarjeta back"><div><h4>Pide tu recogida</h4><p>Escanea el código o escríbenos.</p><p class="tel">WhatsApp 711 290 803</p><p>costaclean.es · hola@costaclean.es</p><p>Málaga · lunes a sábado, 9 a 21 h</p></div><img class="qr" src="qr-landing.svg"></div>
+  <div class="eyebrow">Tarjetas de visita · 85 × 55 mm</div>
+  <h2>Tres símbolos delante, el chat detrás</h2>
+  <div style="display:flex;gap:8mm;margin-top:6mm">
+    <img class="tj" src="tarjeta-anverso.png">
+    <img class="tj" src="tarjeta-reverso.png">
   </div>
   <h3>Para la imprenta</h3>
-  <p style="font-size:10pt">Archivo <b>brand/tarjetas-visita.pdf</b>: hojas A4 con 10 tarjetas por cara, anverso y reverso enfrentados. Pedid cartulina de 350 g mate con laminado suave; el Mar en masa luce mejor sin brillo. Sangrado de 3 mm ya incluido en cada tarjeta. Si la imprenta pide el logo aparte, está en SVG en la carpeta brand.</p>
+  <p style="font-size:10pt">Archivo <b>brand/tarjetas-visita.pdf</b>: hojas A4 con 10 tarjetas por cara, anverso y reverso enfrentados. Pedid cartulina de 350 g mate con laminado suave; el amarillo en masa luce mejor sin brillo. Sangrado de 3 mm ya incluido en cada tarjeta. Si la imprenta pide el logo aparte, está en SVG en la carpeta brand.</p>
   <h3>Variante para riders y lavanderas</h3>
-  <p style="font-size:10pt">Mismo anverso. En el reverso, nombre de la persona en Outfit 700 y "Rider de Costa Clean" en lugar de "Pide tu recogida". Son la cara de la marca en la puerta del cliente.</p>
+  <p style="font-size:10pt">Mismo anverso. En el reverso, nombre de la persona en Outfit 700 en la línea «Te atiende». Son la cara de la marca en la puerta del cliente.</p>
+  <h3>El resto de la familia</h3><p style="font-size:10pt">Flyer A5 para buzones, hoja de gracias que va dentro de la bolsa y pegatina de cierre. Archivos en <b>brand/lanzamiento</b>.</p>
+  <div style="display:flex;gap:9mm;align-items:center"><img src="lanzamiento/prev-flyer-a.png" style="height:92mm;width:auto"><img src="lanzamiento/prev-gracias.png" style="height:92mm;width:auto"><img src="lanzamiento/prev-pegatina.png" style="width:32mm;border-radius:50%"></div>
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>7</span></div>
 </div>
 
@@ -196,8 +194,8 @@ img { max-width:100%; display:block; }
   <div class="eyebrow">Aplicaciones</div>
   <h2>Etiqueta de bolsa, bici y mensajes</h2>
   <div style="display:flex;gap:8mm;align-items:flex-start">
-    <div class="etiqueta"><div><div class="big">CC-1004 · 9 kg</div><div class="row"><span>Cliente</span><b>Tom Becker</b></div><div class="row"><span>Aroma</span><b>Cítrico mediterráneo</b></div><div class="row"><span>Plancha</span><b>Básica</b></div><div class="row"><span>Entrega</span><b>Jue 17-19 h</b></div><div style="margin-top:2mm;color:var(--bruma);font-size:7.5pt">Envasado al vacío el 5/11 · Abre por la muesca y deja que la ropa respire 10 min.</div></div><div><img src="qr-landing.svg" style="width:22mm"><img src="logo-mark.png" style="width:12mm;margin-top:2mm"></div></div>
-    <div style="font-size:10pt;color:var(--bruma)"><b style="color:var(--tinta);font-family:Outfit">Etiqueta de pedido</b><br>Se imprime desde el hub (90 × 60 mm, impresora térmica) y va pegada en la bolsa de vacío. El QR del cliente lleva a la landing para repetir pedido; el código CC es el mismo que en la app.<br><br><b style="color:var(--tinta);font-family:Outfit">Caja de la bici</b><br>Vinilo en Mar con el logo blanco horizontal en los dos laterales y "Llevamos tu ropa a dar una vuelta" en Outfit 700 detrás. Matrícula de la empresa y WhatsApp en la parte trasera.<br><br><b style="color:var(--tinta);font-family:Outfit">Ropa del equipo</b><br>Camiseta o polo en Mar con el símbolo en el pecho a 7 cm. Chaleco reflectante encima en invierno.</div>
+    <div class="etiqueta"><div><div class="big">CC-1004 · 9 kg</div><div class="row"><span>Cliente</span><b>Tom Becker</b></div><div class="row"><span>Aroma</span><b>Cítrico mediterráneo</b></div><div class="row"><span>Plancha</span><b>Básica</b></div><div class="row"><span>Entrega</span><b>Jue 17-19 h</b></div><div style="margin-top:2mm;color:var(--bruma);font-size:7.5pt">Envasado al vacío el 5/11 · Abre por la muesca y deja que la ropa respire 10 min.</div></div><div><img src="qr/gracias.svg" style="width:22mm"><img src="logo-mark.png" style="width:12mm;margin-top:2mm"></div></div>
+    <div style="font-size:10pt;color:var(--bruma)"><b style="color:var(--tinta);font-family:Outfit">Etiqueta de pedido</b><br>Se imprime desde el hub (90 × 60 mm, impresora térmica) y va pegada en la bolsa de vacío. El QR abre WhatsApp con «SÍ, repetimos la semana que viene»; el código CC es el mismo que en la app.<br><br><b style="color:var(--tinta);font-family:Outfit">Caja de la bici</b><br>Vinilo en Sol con los tres símbolos tachados en los dos laterales. Detrás, el logo y el WhatsApp en Mar profundo, en grande.<br><br><b style="color:var(--tinta);font-family:Outfit">Ropa del equipo</b><br>Camiseta o polo en Mar profundo con la percha en Sol en el pecho, a 7 cm. Chaleco reflectante encima en invierno.</div>
   </div>
   <h3>Mensajes de WhatsApp (plantillas)</h3>
   <div class="chat"><b>Confirmación</b>¡Hola, Tom! Pedido CC-1004 confirmado. Pasamos el jueves entre 17 y 19 h por Calle Tomás Heredia 9. Deja la ropa en una bolsa cerrada, no hace falta separar nada. Aroma elegido: cítrico mediterráneo.</div>
@@ -213,9 +211,9 @@ img { max-width:100%; display:block; }
   <p class="url" style="margin-bottom:4mm">https://claude.ai/artifact/XY5qdLNjMMMFZmKzATrpKw</p>
   <div style="display:flex;gap:8mm;align-items:flex-start">
     <div class="shot" style="width:118mm;max-height:170mm;overflow:hidden"><img src="landing-desktop.png"></div>
-    <div style="width:46mm"><div class="shot"><img src="landing-movil.png"></div><img src="qr-landing.svg" style="width:30mm;margin-top:5mm"></div>
+    <div style="width:46mm"><div class="shot"><img src="landing-movil.png"></div></div>
   </div>
-  <p style="font-size:10pt;color:var(--bruma);margin-top:4mm">Secciones: promesa, cómo funciona, los cuatro diferenciales con los seis aromas, precios por bolsa, zonas y días, preguntas frecuentes y un formulario que prepara el mensaje de WhatsApp con el pedido y el total. Funciona en móvil y en modo oscuro. El código fuente está en brand/landing.html y en la app (ruta /pedido) hay la versión conectada al sistema.</p>
+  <p style="font-size:10pt;color:var(--bruma);margin-top:4mm">Secciones: los tres símbolos, cómo funciona, el vacío, los seis aromas, precios por bolsa, zonas y días, preguntas frecuentes y un formulario que prepara el mensaje de WhatsApp con el pedido y el total. Funciona en móvil y en modo oscuro. El código fuente está en brand/landing.html y en la app (ruta /pedido) hay la versión conectada al sistema.</p>
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>9</span></div>
 </div>
 
@@ -271,14 +269,15 @@ img { max-width:100%; display:block; }
   <h2>Siete cosas para arrancar</h2>
   <div style="font-size:12.5pt;line-height:1.6;max-width:160mm">
     <p>1. Activar WhatsApp Business en el 711 290 803.</p>
-    <p>2. Registrar el dominio y apuntarlo a la landing. Compartir la landing y la beta desde el menú Share para que se abran sin cuenta.</p>
+    <p>2. Elegir un dominio libre, registrarlo a vuestro nombre y apuntarlo a la web. Compartir la web y la beta desde el menú Share para que se abran sin cuenta.</p>
     <p>3. Crear el Instagram con el símbolo como avatar y publicar tres fotos: una bolsa al vacío, la bici y una camisa planchada.</p>
     <p>4. Lavar diez pedidos de conocidos y cronometrar: doblar, planchar, envasar. Esos minutos son el negocio.</p>
     <p>5. Pedir presupuesto de maquinaria a tres distribuidores (Girbau Málaga, Primer, Fagor) con la lista de la página 11, nuevo y en renting.</p>
     <p>6. Visitar cinco locales en Perchel y Cruz de Humilladero y preguntar por la licencia antes de firmar.</p>
     <p>7. Imprimir 250 tarjetas y 200 flyers con el QR y repartir en Soho y Malagueta en una tarde.</p>
   </div>
-  <img src="logo-horizontal-blanco.png" style="width:70mm;position:absolute;left:18mm;bottom:22mm">
+  <img src="logo-horizontal.png" style="width:86mm;position:absolute;left:18mm;bottom:22mm">
   <div class="foot"><span>Costa Clean · Kit de marca</span><span>12</span></div>
 </div>
+<script>document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=CC.icon(e.dataset.i,{cross:'x' in e.dataset,bg:e.dataset.x||'#F6C66B'}))</script>
 </body></html>

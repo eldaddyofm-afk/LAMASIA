@@ -12,13 +12,14 @@ td.sec { font-family:Outfit; font-weight:700; font-size:11.5pt; color:var(--maro
 td.sub { padding-left:6mm; color:var(--bruma); font-size:9.6pt }
 .foot { position:absolute; bottom:9mm; left:18mm; right:18mm; display:flex; justify-content:space-between; font-family:Outfit; font-size:8pt; letter-spacing:.08em; text-transform:uppercase; color:var(--bruma) } .mar .foot { color:rgba(255,255,255,.75) }
 .note { background:var(--arena); border-radius:3mm; padding:3mm 4mm; font-size:9pt; margin-top:4mm }
-</style></head><body>
+.mar{background:var(--sol);color:var(--maro)}.ey,.foot{letter-spacing:0;text-transform:none;font-size:9.5pt}.mar .ey,.mar .foot{color:var(--maro)}
+.big3 div{display:grid;grid-template-columns:44mm 1fr;gap:9mm;align-items:center;height:41mm;font:800 48pt/1 Outfit;letter-spacing:-.03em;white-space:nowrap}.big3 svg{width:44mm;display:block}.seam{position:absolute;left:0;right:0;top:152mm;border-top:.7mm dashed var(--maro);opacity:.55}
+</style><script src="sistema.js"></script></head><body>
 <div class="page mar">
-  <img src="logo-horizontal-blanco.svg" style="width:112mm;margin-top:30mm">
-  <h1 style="margin-top:30mm">Dossier completo</h1>
-  <p style="font-size:14pt;max-width:150mm;margin-top:7mm;color:rgba(255,255,255,.92)">Plan operativo y económico, costes, marca, material de lanzamiento en Málaga, aromas e impresos listos para imprenta. Todo lo preparado para Costa Clean, en un solo documento.</p>
-  <p style="font-size:10pt;color:rgba(255,255,255,.75);margin-top:4mm">Versión del 17 de noviembre de 2026 · 55 páginas · uso interno</p>
-  <div class="foot"><span>Costa Clean · Lavandería a domicilio · Málaga</span><span>Dossier completo</span></div>
+  <div class="big3"><div><i data-i="tub" data-x="#F6C66B"></i>No laves</div><div><i data-i="iron" data-x="#F6C66B"></i>No planches</div><div><i data-i="clock" data-x="#F6C66B"></i>No esperes</div></div><div class="seam"></div>
+  <h1 style="position:absolute;left:18mm;top:166mm">Dossier completo</h1><p style="position:absolute;left:18mm;top:187mm;font-size:13pt;max-width:140mm;margin:0">Plan operativo y económico, costes, marca, material de lanzamiento en Málaga, aromas e impresos listos para imprenta.</p>
+  <img src="logo-horizontal.svg" style="width:86mm;position:absolute;left:18mm;bottom:24mm">
+  <div class="foot"><span>Costa Clean</span><span>24 de diciembre de 2026 · 55 páginas · uso interno</span></div>
 </div>
 <div class="page">
   <div class="ey">Índice</div><h2>Qué hay y en qué página</h2>
@@ -37,10 +38,11 @@ td.sub { padding-left:6mm; color:var(--bruma); font-size:9.6pt }
     <tr><td class="sub">Flyer A5 para buzones, anverso y reverso (con sangrado de 3 mm)</td><td class="n">47-48</td></tr>
     <tr><td class="sub">Cartas de presentación: porteros y comunidades, gestores de apartamentos turísticos, negocios del barrio</td><td class="n">49-51</td></tr>
     <tr><td class="sub">Tarjeta de mensaje para dentro de la bolsa (hoja A4, 4 modelos)</td><td class="n">52</td></tr>
-    <tr><td class="sub">Pegatinas de marca de 50 mm (hoja A4, 20 unidades)</td><td class="n">53</td></tr>
+    <tr><td class="sub">Pegatinas de marca de 50 mm (hoja A4, 15 unidades)</td><td class="n">53</td></tr>
     <tr><td class="sub">Tarjetas de visita (A4, 10 por hoja, anverso y reverso)</td><td class="n">54-55</td></tr>
   </table>
-  <div class="note"><b>Fuera de este PDF.</b> La aplicación de operaciones (carpeta app del repositorio y beta publicada), las dos landings, el pack de Instagram en español e inglés (24 imágenes), los logos en SVG y PNG, y la versión en inglés del plan, el kit y las tarjetas (dossier aparte). Todo está en el repositorio LAMASIA y en la pestaña Recursos de la app.<br><br><b>Pendiente en todas las piezas:</b> el WhatsApp 711 290 803 es un marcador; el dominio y el correo son provisionales.</div>
+  <div class="note"><b>Fuera de este PDF.</b> La aplicación de operaciones (carpeta app del repositorio y beta publicada), las dos landings, el pack de Instagram en español e inglés (24 imágenes), los logos en SVG y PNG, la tarjeta de buzones y la hoja de gracias, y la versión en inglés del plan, el kit y las tarjetas (dossier aparte). Todo está en el repositorio LAMASIA y en la pestaña Recursos de la app.<br><br><b>Contacto en todas las piezas:</b> WhatsApp 711 290 803. No hay web ni correo impresos hasta que haya un dominio propio.</div>
   <div class="foot"><span>Costa Clean · Dossier completo</span><span>2</span></div>
 </div>
+<script>document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=CC.icon(e.dataset.i,{cross:'x' in e.dataset,bg:e.dataset.x||'#F6C66B'}))</script>
 </body></html>

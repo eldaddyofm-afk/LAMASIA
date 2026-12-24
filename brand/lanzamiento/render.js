@@ -1,13 +1,13 @@
 const { chromium } = require('playwright');
-const D = '/home/user/LAMASIA/brand/lanzamiento';
+const D = __dirname;
 (async () => {
   const b = await chromium.launch();
   // 1) previews + PDFs de impresos
   const p = await b.newPage({ viewport: { width: 1000, height: 1400 }, deviceScaleFactor: 2 });
   await p.goto('file://' + D + '/impresos.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
   for (const [id, f] of [['flyer-a', 'prev-flyer-a'], ['flyer-b', 'prev-flyer-b'], ['carta-1', 'prev-carta'], ['etiqueta', 'prev-etiqueta']]) await p.locator('#' + id).screenshot({ path: `${D}/${f}.png` });
-  await p.locator('#tarjetas .tarj.b').first().screenshot({ path: `${D}/prev-tarjeta.png` });
-  await p.locator('#pegatinas .peg').first().screenshot({ path: `${D}/prev-pegatina.png` });
+  await p.locator('#tarjetas .msj').first().screenshot({ path: `${D}/prev-tarjeta.png` });
+  await p.locator('#pegatinas .peg').first().screenshot({ path: `${D}/prev-pegatina.png`, omitBackground: true });
   const pdf = async (ids, out, w, h) => {
     await p.evaluate((ids) => { document.querySelectorAll('.sheet').forEach((el) => { el.style.display = ids.includes(el.id) ? '' : 'none'; el.style.pageBreakAfter = 'always'; }); document.body.style.background = '#fff'; }, ids);
     await p.pdf({ path: `${D}/${out}`, width: w, height: h, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });

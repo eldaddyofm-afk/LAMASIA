@@ -1,11 +1,7 @@
-// node render-buzon.js [enlace del QR]  · por defecto abre el chat de WhatsApp con el código VECINO
+// El QR sale de ../qr/buzon.svg (node ../qr.js)
 const { chromium } = require('playwright');
-const fs = require('node:fs'), path = require('node:path');
-const QR = require(path.join(__dirname, '../../app/node_modules/qrcode'));
 const D = __dirname, S = process.env.SHOTS || require('node:os').tmpdir();
-const LINK = process.argv[2] || 'https://wa.me/34711290803?text=' + encodeURIComponent('Hola, quiero pedir una recogida. Código VECINO');
 (async () => {
-  fs.writeFileSync(D + '/qr-whatsapp.svg', await QR.toString(LINK, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#075B67', light: '#ffffff' } }));
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1000, height: 1300 }, deviceScaleFactor: 3 });
   await p.goto('file://' + D + '/tarjeta-buzon.html', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
   const chk = await p.evaluate(() => { const out = [];

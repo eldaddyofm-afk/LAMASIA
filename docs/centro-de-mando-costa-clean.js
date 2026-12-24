@@ -26,7 +26,7 @@
       tareas: [
         tc('Activar WhatsApp Business en el 711 290 803', 2),
         tc('Compartir la landing y la beta desde el menú Share para que se abran sin cuenta', 1),
-        tc('Registrar el dominio y apuntarlo a la landing; regenerar el QR', 7),
+        tc('Registrar un dominio propio y apuntarlo a la landing (los QR impresos abren WhatsApp y no cambian)', 7),
         tc('Abrir el Instagram con el avatar y publicar los 3 primeros posts del calendario', 3),
         tc('Repartir 200 flyers con el QR en Soho y Malagueta', 10),
         tc('Lavar 10 pedidos de conocidos y cronometrar: doblar, planchar, envasar', 14),
@@ -104,7 +104,7 @@ Cifras (pedido medio 8 kg):
 
 Competencia: Mr Jeff 8 kg 17 € (solo lavado y doblado) · Washrocks 5 kg 20,95 € · industrial local 1,80 €/kg. No competimos en €/kg: competimos en acabado.
 
-Marca: percha con ola. Mar #0B7A8A · Mar profundo #075B67 · Arena #F6EFE4 · Sol #F6C66B · Coral #F26B4E · Tinta #1D2A30. Outfit + Nunito Sans. Todo el material (ES y EN) en la carpeta brand/ del repositorio y en la pestaña Recursos de la app.
+Marca: percha con ola. Mar #0B7A8A · Mar profundo #075B67 · Arena #F6EFE4 · Sol #F6C66B · Rojo de cruz #D9472A · Tinta #1D2A30. Outfit + Nunito Sans. Todo el material (ES y EN) en la carpeta brand/ del repositorio y en la pestaña Recursos de la app.
 
-Pendiente: dominio y correo hola@costaclean.es provisionales; landing y beta en privado hasta compartirlas.`;
+Pendiente: dominio propio; landing y beta en privado hasta compartirlas.`;
 
